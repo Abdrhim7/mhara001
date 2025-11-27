@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>المهارة 1 - إدارة الفريق</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img id="team-logo" src="" alt="" class="logo hidden"/>
+        <h1 id="team-name">المهارة 1</h1>
+        <div class="subtitle">لوحة عرض وتحرير التشكيلة — المدير فقط يتحكم</div>
+      </div>
+      <div class="actions">
+        <button id="loginBtn">دخول كمدير</button>
+        <button id="logoutBtn" class="hidden">خروج</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- الملعب -->
+      <section class="card pitch-card">
+        <div class="pitch" id="pitch">
+          <!-- عناصر اللاعبين تظهر هنا -->
+        </div>
+        <div class="bench" id="bench"></div>
+      </section>
+
+      <!-- لوحة التحكم الجانبية -->
+      <aside class="card sidebar">
+        <h2>لوحة المدير</h2>
+        <div id="adminControls" class="admin hidden">
+          <label>اسم المستخدم (مخزن في الكود)</label>
+          <input id="cfgUser" value="admin" />
+          <label>كلمة المرور (مخزنة في الكود)</label>
+          <input id="cfgPass" type="password" value="pass123" />
+          <button id="applyCreds">تطبيق بيانات الدخول</button>
+
+          <hr/>
+
+          <h3>إضافة / تعديل لاعب</h3>
+          <label>الاسم</label><input id="playerName" placeholder="مثال: محمد" />
+          <label>الرقم</label><input id="playerNumber" placeholder="10" />
+          <label>المركز</label>
+          <select id="playerPosition">
+            <option value="GK">حارس</option>
+            <option value="DF">دفاع</option>
+            <option value="MF">وسط</option>
+            <option value="FW">هجوم</option>
+          </select>
+          <label>صورة اللاعب</label><input id="playerPhoto" type="file" accept="image/*" />
+          <div class="row">
+            <button id="addPlayer">أضف لاعب</button>
+            <button id="updatePlayer" class="hidden">حفظ التعديل</button>
+          </div>
+
+          <hr/>
+
+          <h3>التشكيلات</h3>
+          <select id="formationSelect">
+            <option>4-3-3</option>
+            <option>4-4-2</option>
+            <option>3-5-2</option>
+            <option>5-3-2</option>
+          </select>
+          <button id="applyFormation">تطبيق التشكيلة</button>
+
+          <hr/>
+
+          <h3>الخلفية</h3>
+          <input id="bgUpload" type="file" accept="image/*" />
+          <button id="clearBg">مسح الخلفية</button>
+
+          <hr/>
+
+          <h3>المباريات</h3>
+          <label>الخصم</label><input id="matchVs" />
+          <label>التاريخ والوقت</label><input id="matchDate" type="datetime-local" />
+          <div class="row">
+            <button id="addMatch">أضف مباراة</button>
+            <button id="clearMatches">مسح الجدول</button>
+          </div>
+
+          <hr/>
+
+          <div class="row">
+            <button id="exportJson">تصدير JSON</button>
+            <button id="importJson">استيراد JSON</button>
+            <input id="importFile" type="file" accept="application/json" class="hidden" />
+          </div>
+        </div>
+
+        <!-- زر الدخول يظهر هنا إذا لم تكن مدير -->
+        <div id="loginBox" class="login-box">
+          <label>اسم المستخدم</label><input id="loginUser" />
+          <label>كلمة المرور</label><input id="loginPass" type="password" />
+          <button id="doLogin">تسجيل دخول</button>
+        </div>
+
+        <div class="card small">
+          <h3>جدول المباريات</h3>
+          <div id="matchesList"></div>
+        </div>
+
+        <div class="card small">
+          <h3>تعليمات</h3>
+          <ol>
+            <li>العب سيريو ول روح ترقد.</li>
+            <li>لي معجبوش الحال ابدل البلاد.</li>
+            <li>ول مربحناش مكمش رجال .</li>
+            <li>متركلميش على تشكيلة ول لشرجمو  .</li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
